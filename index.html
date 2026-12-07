@@ -180,6 +180,90 @@ Come and enjoy a unique restaurant experience.
 
 </footer>
 
+
+<section id="reservation" style="padding:40px 20px;background:#f6f3ed;text-align:center;">
+
+<h2 style="color:#a47735;">Book a Table</h2>
+
+<p>Reserve your table at Castle Beach Restaurant.</p>
+
+<form id="bookingForm" style="max-width:450px;margin:auto;text-align:left;">
+
+<label>Full Name</label>
+
+<input id="guestName" type="text" required placeholder="Your full name" style="width:100%;padding:12px;margin:8px 0 15px;">
+
+<label>Phone Number</label>
+
+<input id="guestPhone" type="tel" required placeholder="Your phone number" style="width:100%;padding:12px;margin:8px 0 15px;">
+
+<label>Reservation Date</label>
+
+<input id="bookingDate" type="date" required style="width:100%;padding:12px;margin:8px 0 15px;">
+
+<label>Preferred Time</label>
+
+<input id="bookingTime" type="time" required style="width:100%;padding:12px;margin:8px 0 15px;">
+
+<label>Number of Guests</label>
+
+<input id="guestCount" type="number" min="1" required placeholder="Number of guests" style="width:100%;padding:12px;margin:8px 0 15px;">
+
+<label>Special Requests</label>
+
+<textarea id="specialRequest" placeholder="Any special requests?" style="width:100%;padding:12px;margin:8px 0 15px;"></textarea>
+
+<button type="submit" style="width:100%;padding:15px;background:#16834a;color:white;border:0;border-radius:6px;font-size:16px;">
+
+Submit Reservation via WhatsApp
+
+</button>
+
+</form>
+
+</section>
+
+<script>
+
+document.getElementById("bookingForm").addEventListener("submit", function(e) {
+
+e.preventDefault();
+
+const name = document.getElementById("guestName").value;
+
+const phone = document.getElementById("guestPhone").value;
+
+const date = document.getElementById("bookingDate").value;
+
+const time = document.getElementById("bookingTime").value;
+
+const guests = document.getElementById("guestCount").value;
+
+const request = document.getElementById("specialRequest").value;
+
+const message =
+
+"NEW TABLE RESERVATION - CASTLE BEACH RESTAURANT\n\n" +
+
+"Name: " + name + "\n" +
+
+"Phone: " + phone + "\n" +
+
+"Date: " + date + "\n" +
+
+"Time: " + time + "\n" +
+
+"Guests: " + guests + "\n" +
+
+"Special Requests: " + request;
+
+const url = "https://wa.me/233547300252?text=" + encodeURIComponent(message);
+
+window.open(url, "_blank");
+
+});
+
+</script>
 </body>
 
 </html>                              
